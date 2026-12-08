@@ -6,6 +6,12 @@
       (e.g. 2026-11-18)
     - The loader can now silently handle input data with duplicate
       or non-monotonic wavelength arrays
+    - New keyword argument to Source.set_sed(): renorm. A boolean, if
+      set to True (or not set at all) it normalizes the source to the
+      supplied magnitude when setting the SED. If False, no 
+      renormalization is done.
+    - The built-in template spectra are no longer renormalized to 30th
+      magnitude.
 1.4.9
     - Increase the spectroscopic sampling to nyquist
     - Added a new way to filter the channels - "category", which 
