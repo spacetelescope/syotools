@@ -66,7 +66,7 @@ def load_txtfile(spec):
             category=AstropyUserWarning)
 
         sp = syn.spectrum.SourceSpectrum.from_file(abspath)
-        sp = sp.normalize(30.0 * u.ABmag, stsyn.band(band))
+        #sp = sp.normalize(30.0 * u.ABmag, stsyn.band(band))
     sp.__setattr__('band', band)
     return sp 
 
@@ -88,7 +88,7 @@ def load_fesc(spec):
 
         sp = syn.spectrum.SourceSpectrum(syn.models.Empirical1D, points=tab['lam'], lookup_table=tab['lh1=17.5'])
 
-        sp = sp.normalize(30. * u.ABmag, stsyn.band(band))
+        #sp = sp.normalize(30. * u.ABmag, stsyn.band(band))
     sp.__setattr__('band', band)
     return sp
 
@@ -109,7 +109,7 @@ def load_synfits(spec):
             category=UnitsWarning)
 
         sp = syn.spectrum.SourceSpectrum.from_file(abspath)
-        sp = sp.normalize(30.*u.ABmag, stsyn.band(band))
+        #sp = sp.normalize(30.*u.ABmag, stsyn.band(band))
     sp.__setattr__('band', band)
     return sp
 

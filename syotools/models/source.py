@@ -177,6 +177,12 @@ class Source(PersistentModel):
             del kwargs["library"]
         else:
             library=syn_spectra_library
+
+        if "renorm" in kwargs:
+            renorm = bool(kwargs["renorm"])
+            del kwargs["renorm"]
+        else:
+            renorm = True
         
 
         self.name = source_name  
@@ -207,7 +213,10 @@ class Source(PersistentModel):
         sp_redshift = syn.spectrum.SourceSpectrum(Empirical1D, points=new_sed.waveset * (1 + self.redshift), lookup_table=new_sed(new_sed.waveset))
         sp_ext = sp_redshift * syn.reddening.ReddeningLaw.from_extinction_model('mwavg').extinction_curve(self.extinction)
 
-        sp_norm = sp_ext.normalize(self.magnitude * u.ABmag, stsyn.spectrum.band(self.renorm_band), **kwargs)
+        if renorm:
+            sp_norm = sp_ext.normalize(self.magnitude * u.ABmag, stsyn.spectrum.band(self.renorm_band), **kwargs)
+        else:
+            sp_norm = sp_ext
 
         self.sed = sp_norm
 
